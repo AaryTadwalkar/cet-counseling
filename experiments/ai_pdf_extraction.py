@@ -1,121 +1,101 @@
-from pathlib import Path
-from typing import Any
-from venv import logger
-import pdfplumber
+"""Read the eight-column All India CAP lists into traceable JSON records.
+
+Use header boundaries to repair incomplete vertical rules, verify serial order
+across pages, and separate merit number from exam-specific score. Preserve
+printed blank merits as null pairs and keep repeated choices in distinct seats.
+"""
 import json
-ROOT = Path(__file__).resolve().parent.parent
+import re
+from pathlib import Path
 
-pdf_path = ROOT / "data" / "RAW" / "2026ENGG_CAP4_AI_CutOff.pdf"
+if __package__:
+    from .cutoff_common import extract, run, score_pair
+else:
+    from cutoff_common import extract, run, score_pair
 
-records = []
-def save_to_json(records: list[dict[str, Any]], output_path: Path) -> None:
-    """Saves records to a JSON file, ensuring parent directories exist."""
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(records, f, indent=4, ensure_ascii=False)
-    logger.info(f"Successfully saved {len(records)} records to {output_path}")
-expected_header = [
-    "Sr. No",
-    "All India Merit",
-    "Choice Code",
-    "Institute Name",
-    "Course Name",
-    "Merit Exam",
-    "Type",
-    "Seat Type"
-]
+HEADER = ["Sr. No", "All India Merit", "Choice Code", "Institute Name",
+          "Course Name", "Merit Exam", "Type", "Seat Type"]
 
 
-def clean_text(value):
-    if value is None:
-        return None
+def process_page(page, state: dict) -> list[dict]:
+    """Read one AI grid for extract_pdf_cutoffs and advance the serial counter.
 
-    return " ".join(value.split())
-
-
-with pdfplumber.open(pdf_path) as pdf:
-
-    for page in pdf.pages:
-
-        found = False
-        page_count = 0
-
-        for table in page.find_tables():
-
-            column_boundaries = sorted({
-                x
-                for cell in table.rows[0].cells
-                if cell
-                for x in (cell[0], cell[2])
-            })
-
-            extracted_tables = page.crop(table.bbox).extract_tables({
-                "vertical_strategy": "explicit",
-                "explicit_vertical_lines": column_boundaries,
-                "horizontal_strategy": "lines"
-            })
-
-            for table_data in extracted_tables:
-
-                if not table_data:
-                    continue
-
-                header = [clean_text(cell) for cell in table_data[0]]
-
-                if header != expected_header:
-                    continue
-
-                found = True
-
-                for row in table_data[1:]:
-
-                    if len(row) != 8:
-                        raise ValueError(
-                            f"Invalid row on page {page.page_number}: {row}"
-                        )
-
-                    row = [clean_text(cell) for cell in row]
-
-                    merit_number = int(row[1].split()[0].replace(",", ""))
-                    merit_score = float(row[1].split()[1].strip("()"))
-
-                    institute_code, institute_name = row[3].split(" - ", 1)
-
-                    record = {
-                        "serial_no": int(row[0].replace(",", "")),
-                        "all_india_merit": row[1],
-                        "merit_number": merit_number,
-                        "merit_score": merit_score,
-                        "choice_code": row[2],
-                        "institute_code": institute_code,
-                        "institute_name": institute_name,
-                        "course_name": row[4],
-                        "merit_exam": row[5],
-                        "allotment_type": row[6],
-                        "seat_type": row[7]
-                    }
-
-                    records.append(record)
-                    page_count += 1
-
-        if not found:
-            raise ValueError(
-                f"No matching table on page {page.page_number}"
-            )
-
-        print(f"Page {page.page_number}: {page_count} records extracted")
+    Some last rows have broken borders. Extend the header's column lines
+    through the table before reading any cell. Reject merged or malformed
+    fields, distinguish printed blanks from absent cells and check page order.
+    """
+    table, = page.find_tables()
+    boundaries = sorted({x for cell in table.rows[0].cells if cell for x in (cell[0], cell[2])})
+    grid, = page.crop(table.bbox).extract_tables({
+        "vertical_strategy": "explicit",
+        "explicit_vertical_lines": boundaries,
+        "horizontal_strategy": "lines",
+    })
+    if [" ".join(s.split()) for s in grid[0]] != HEADER:
+        raise ValueError(f"Unexpected AI header {grid[0]}")
+    records = []
+    for row in grid[1:]:
+        if len(row) != 8 or any(s is None or (i != 1 and not s.strip()) for i, s in enumerate(row)):
+            raise ValueError(f"Missing AI field {row}")
+        serial, merit, choice, institute, course, exam, kind, seat = (" ".join(s.split()) for s in row)
+        number = int(serial.replace(",", ""))
+        if number != state.get("next", 1):
+            raise ValueError(f"Out-of-sequence serial {number}")
+        state["next"] = number + 1
+        code, name = institute.split(" - ", 1)
+        if not re.fullmatch(r"\d{10}[A-Z]*", choice) or code != choice[:5] or not name:
+            raise ValueError(f"Invalid institute or choice {institute}, {choice}")
+        rank, score = score_pair(merit) if merit else (None, None)
+        records.append(dict(serial_no=number, merit_number=rank, merit_score=score,
+                            choice_code=choice, institute_code=code, institute_name=name,
+                            course_name=course, merit_exam=exam, allotment_type=kind, seat_type=seat))
+    return records
 
 
-print("Total records:", len(records))
+def extract_pdf_cutoffs(pdf_path: Path, max_pages: int | None = None) -> list[dict]:
+    """Return the ordered AI rows for CLI or test use without import side effects.
 
-# Validate completeness for this specific PDF
-assert len(records) == 1335, "Incorrect record count"
+    Start each document with a fresh serial sequence, add its provenance via
+    the shared reader and optionally stop after a requested preview page count.
+    """
+    return extract(pdf_path, "AI", process_page, max_pages)
 
-serial_numbers = [record["serial_no"] for record in records]
 
-assert serial_numbers == list(range(1, 1336)), \
-    "Missing, duplicate or out-of-order serial numbers"
+def complete_names(rows: list[dict], directory: Path) -> None:
+    """Expand clipped AI titles in-place for the CLI using local MH evidence.
 
-print("Extraction validation passed.")
+    Match only within the same year and exact choice code, including suffixes.
+    Require one consistent full title and an exact prefix. Retain the printed
+    text and the first matching MH file/page. Standalone AI extraction without
+    MH files retains the source text and explicitly warns about clipped names.
+    """
+    titles = {}
+    year = rows[0]["year"]
+    for path in sorted(directory.glob(f"{year}ENGG_CAP*.json")):
+        if "_AI_" in path.name:
+            continue
+        for row in json.loads(path.read_text(encoding="utf8")):
+            if row["seat_pool"] != "MH" or row["year"] != year or row.get("inferred_course"):
+                continue
+            code, title = row["course_id"], row["course_name"]
+            known = titles.setdefault(code, (title, row["source_file"], row["page_number"]))
+            if known[0] != title:
+                raise ValueError(f"Conflicting MH titles for {code}")
+    if not titles:
+        print("No matching MH exports. AI titles may be clipped in the source.")
+        return
+    for row in rows:
+        code = row["choice_code"]
+        if code not in titles:
+            raise ValueError(f"Missing {year} MH reference for {code}. Extract all MH rounds first.")
+        title, filename, page = titles[code]
+        printed = row["course_name"]
+        if not title.startswith(printed):
+            raise ValueError(f"Conflicting AI and MH titles for {code}")
+        if title != printed:
+            row.update(course_name=title, course_name_printed=printed,
+                       course_name_source={"file": filename, "page": page})
 
-save_to_json(records, ROOT / "data" / "extracted" / "2026ENGG_CAP4_AI_CutOff.json")
+
+if __name__ == "__main__":
+    run("AI", extract_pdf_cutoffs, complete_names)
