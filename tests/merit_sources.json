@@ -1,0 +1,77 @@
+{
+  "lists": {
+    "FE2025_PCMMH_MeritList_Final.pdf": {
+      "url": "https://fe2025.mahacet.org/MeritListFiles/Final/FE2025_PCMMH_MeritList_Final.pdf",
+      "sha256": "ed1e49fb2b34f16ff90949ef260c2748417911d90aaf705f2e105de3caf52ab4",
+      "ranks": 204540,
+      "pages": 7576
+    },
+    "FE2025_PCBMH_MeritList_Final.pdf": {
+      "url": "https://fe2025.mahacet.org/MeritListFiles/Final/FE2025_PCBMH_MeritList_Final.pdf",
+      "sha256": "632ec8bae6d8c1de727659e79ae2f2020543e5f35bca29e7abe8120a751d49f2",
+      "ranks": 207382,
+      "pages": 7681
+    },
+    "FE2025_PCMAI_MeritList_Final.pdf": {
+      "url": "https://fe2025.mahacet.org/MeritListFiles/Final/FE2025_PCMAI_MeritList_Final.pdf",
+      "sha256": "5ad0a460f6516bcfba408fadc958857dc40e187f7a6d449b5ede9c936dc0d313",
+      "ranks": 215311,
+      "pages": 10253
+    },
+    "FE2025_PCBAI_MeritList_Final.pdf": {
+      "url": "https://fe2025.mahacet.org/MeritListFiles/Final/FE2025_PCBAI_MeritList_Final.pdf",
+      "sha256": "d0f133e518940ccee70bac123e9ff2246aa28b7cc123c04235c631f9551b204f",
+      "ranks": 218123,
+      "pages": 10387
+    },
+    "FE2026_PCMMH_MeritList_Final.pdf": {
+      "url": "https://cappublicdocs2026.blob.core.windows.net/meritlists/final/FE2026_PCMMH_MeritList_Final.pdf",
+      "sha256": "c868249d460779c5eb9eea09292d0f300e3d624b822ed95e11f9f529dc3d62ac",
+      "ranks": 231914,
+      "pages": 4958
+    },
+    "FE2026_PCBMH_MeritList_Final.pdf": {
+      "url": "https://cappublicdocs2026.blob.core.windows.net/meritlists/final/FE2026_PCBMH_MeritList_Final.pdf",
+      "sha256": "35e3d1c8fb6ed1bbe8c7185681fcf0e18ab628c593401811ec9e36a3562f5057",
+      "ranks": 235925,
+      "pages": 4838
+    },
+    "FE2026_PCMAI_MeritList_Final.pdf": {
+      "url": "https://cappublicdocs2026.blob.core.windows.net/meritlists/final/FE2026_PCMAI_MeritList_Final.pdf",
+      "sha256": "abd21a666d683824030e5870b6f68999e7207b46697430143742f3bbdce1949a",
+      "ranks": 240141,
+      "pages": 7278
+    },
+    "FE2026_PCBAI_MeritList_Final.pdf": {
+      "url": "https://cappublicdocs2026.blob.core.windows.net/meritlists/final/FE2026_PCBAI_MeritList_Final.pdf",
+      "sha256": "5817c973ee39e3e9a75347f990a94c498a81fa9d1eb198f9f08299d971715192",
+      "ranks": 244097,
+      "pages": 7397
+    }
+  },
+  "audit_sha256": {
+    "2025_CAP1_MH.json": "d4d18ff371ac89a31239f032d5bab8f726ddda774573e54181143ecfffd039e4",
+    "2025_CAP2_MH.json": "f0a755adce53eed429dea35799342a9523a2d818fbbad0b43edc86dd1e8a2a40",
+    "2025_CAP3_MH.json": "9d839326055b510fc747ad4516f28d17c2e880442cb6d9397b363a4e916e7f2b",
+    "2025_CAP4_MH.json": "a94989fda73730e6b377c1e5e51578409ae17f8d441502271eba131e81869596",
+    "2025_CAP1_AI.json": "a18d5549a080641a8f6368cc5b6406f81b640d862d9068e710d5e6e96cb197fb",
+    "2025_CAP2_AI.json": "2ee7ce8a2b9a419e7936ef047ad756b186545b63d6eec399dbf6e65f683c78b5",
+    "2025_CAP3_AI.json": "4e4a81134a579fbc63db3be343bdd365fa4dc2cc1277675b4aab24859715a820",
+    "2025_CAP4_AI.json": "424412cc99162ce5e17cbc1fc102f037476f5b6b618aea427897b5ccdc2f21df",
+    "2026_CAP1_MH.json": "19a3e5d39d7d0ab1d6b6da17ca3b2fac7e63a3cd7aa9226ca083b40a8b287175",
+    "2026_CAP2_MH.json": "b614ae93a7ae2fbb9ec510309939d1afadefe428fc096007b54656990f7a11b1",
+    "2026_CAP3_MH.json": "493db81dc899f0ccad133d36fdb9e51e551190e1574d32bbb77ee8a57a152434",
+    "2026_CAP4_MH.json": "aa16ec74faa2b73f3c21eb813287128e1f3a60e61ecb6e4a67e4de868586b9e9",
+    "2026_CAP1_AI.json": "cb36fc8e2595fd1d0d00a709efd3b259e1bda4cf8177551245e15fdd9efa4d93",
+    "2026_CAP2_AI.json": "a2679a24733159b00ae244f78b1d0e55f7871fbd4cb421cb0408c65277cd7217",
+    "2026_CAP3_AI.json": "6e510e77a94c2eccb74a1c8f30bce32b85c182e236a54c900a7364a61861d3f2",
+    "2026_CAP4_AI.json": "6f1c98406372bf55dc228773c39369c10199f894551563b898281f123e9d6fe3"
+  },
+  "counts": {
+    "one": 217396,
+    "neither": 62,
+    "blank": 13,
+    "both": 250
+  },
+  "review_sha256": "cd8fac4ce4c3b89d4843639a21438d90c7dbdc1cdcd17872ff8ba9f0187c2084"
+}

@@ -5,6 +5,7 @@
 - DEC-004 · Finish data preparation before backend exercises
 - DEC-005 · Recommended FastAPI, React and PostgreSQL learning path
 - DEC-006 · Use CET as the first full-stack learning project
+- DEC-007 · Preserve historical evidence with observation-level review
 
 ## DEC-001 · Verify historical cutoff exports
 - **Context** — The user requested a field audit and repeatable checks for all 16 files. The examples assume a single round and omit provenance.
@@ -40,7 +41,7 @@
 - **Reasoning** — Separating the two views supports NFR-06 and gives the learner one clean entry point for schema design.
 - **Implementation** — data/extracted and tests cover the PDF-faithful view. scripts/build_cutoffs.py prepares data/json. Same-year, same-pool conflicting ranks are held conservatively even when the observations might come from different merit lists.
 - **Trade-offs** — The import is smaller than the source corpus and deliberately conservative. Catalogue mapping and eligibility decisions remain separate.
-- **Status** — Implemented. Supersedes the initial extraction exercises in DEC-003.
+- **Status** — Implemented. Supersedes the initial extraction exercises in DEC-003. The separate hold partition is superseded by DEC-007.
 
 ## DEC-005 · Recommended FastAPI, React and PostgreSQL learning path
 - **Context** — The user requested a comparison with a Node/Express backend and a roadmap starting at backend design.
@@ -59,3 +60,12 @@
 - **Implementation** — docs/CAREER_ROADMAP_2027.md and its Word copy schedule the work. docs/LEARNING_ROADMAP.md remains the CET implementation guide.
 - **Trade-offs** — A portfolio demo can show engineering work while eligibility, privacy and real-student pilot approvals remain open.
 - **Status** — Accepted for the learning stack. Dates are planning targets. The application remains unbuilt.
+
+## DEC-007 · Preserve historical evidence with observation-level review
+- **Context** — The user requested independent verification before historical ingestion. V1 withheld complete rows on ambiguous rank or metadata alone.
+- **Decision** — Use the requested VALID, WARNING and HELD states. The agent kept attributed holds under the published choice, isolated one unsupported grouping and made warning and hold reports derived indexes.
+- **Alternatives** — Rank deduplication loses legitimate results. Substituting allotment scores erases printed contradictions. Treating every old hold as a warning misses critical conflicts.
+- **Reasoning** — Eight official final lists explain 596 of 616 collision groups. Institute evidence contradicts 62 scores and distinguishes the TFWS variant on a headingless page. See [the evidence](../data/json/QUALITY_REVIEW.md).
+- **Implementation** — scripts/build_cutoffs.py uses the audited arrays and offline review snapshots. data/json contains v2 schema, reports, manifest and indexes. tests/test_backend_json.py verifies coverage, states, citations, schema and rebuild.
+- **Trade-offs** — A new revision needs reviewed evidence. Historical ingestion must preserve the state and deny holds and unapproved warnings in calculations. Exact list matches cannot authorize eligibility.
+- **Status** — Implemented for the historical release. Supersedes the separate-holds policy in DEC-004.

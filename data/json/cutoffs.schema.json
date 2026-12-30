@@ -1,25 +1,53 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Engineering CAP historical cutoff report",
+  "title": "Engineering CAP historical cutoff report v2",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "year", "round", "seat_pool", "source_file", "choices"],
   "properties": {
-    "schema_version": { "const": 1 },
-    "year": { "type": "integer", "minimum": 2000 },
-    "round": { "type": "integer", "minimum": 1, "maximum": 4 },
-    "seat_pool": { "enum": ["MH", "AI"] },
-    "source_file": { "$ref": "#/$defs/pdf" },
-    "choices": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/choice" } }
+    "schema_version": {"const": 2},
+    "year": {"type": "integer", "minimum": 2000},
+    "round": {"type": "integer", "minimum": 1, "maximum": 4},
+    "seat_pool": {"enum": ["MH", "AI"]},
+    "source_file": {"$ref": "#/$defs/pdf"},
+    "choices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/choice",
+        "properties": {
+          "cutoffs": {
+            "items": {"properties": {"quality_flags": {"not": {"contains": {"const": "ALLOTMENT_CHOICE_VARIANT"}}}}}
+          }
+        }
+      }
+    }
   },
-  "if": { "properties": { "seat_pool": { "const": "MH" } } },
+  "if": {"properties": {"seat_pool": {"const": "MH"}}},
   "then": {
     "properties": {
       "choices": {
         "items": {
           "required": ["status", "home_university"],
           "properties": {
-            "cutoffs": { "items": { "required": ["category", "stage", "seat_allocation"] } }
+            "cutoffs": {
+              "items": {
+                "required": ["category", "stage", "seat_allocation"],
+                "properties": {"serial_no": false, "rank": {"$ref": "#/$defs/positive"}}
+              }
+            }
+          },
+          "if": {"properties": {"home_university": {"type": "null"}}},
+          "then": {
+            "properties": {
+              "home_university_source": false,
+              "cutoffs": {
+                "items": {
+                  "required": ["quality_flags"],
+                  "properties": {"quality_flags": {"contains": {"const": "UNKNOWN_HOME_UNIVERSITY"}}}
+                }
+              }
+            }
           }
         }
       }
@@ -33,30 +61,148 @@
             "status": false,
             "home_university": false,
             "home_university_source": false,
-            "cutoffs": { "items": { "required": ["serial_no", "merit_exam", "allotment_type", "seat_type"] } }
+            "cutoffs": {
+              "items": {
+                "required": ["serial_no", "merit_exam", "allotment_type", "seat_type"],
+                "properties": {"category": false, "allotment_source": false}
+              }
+            }
           }
         }
       }
     }
   },
   "$defs": {
-    "text": { "type": "string", "pattern": "\\S" },
-    "pdf": { "type": "string", "pattern": "^[^/\\\\]+\\.pdf$" },
-    "positive": { "type": "integer", "minimum": 1 },
+    "text": {"type": "string", "pattern": "\\S"},
+    "pdf": {"type": "string", "pattern": "^[^/\\\\]+\\.pdf$"},
+    "positive": {"type": "integer", "minimum": 1},
     "citation": {
       "type": "object",
       "additionalProperties": false,
       "required": ["file", "page"],
       "properties": {
-        "file": { "$ref": "#/$defs/pdf" },
-        "page": { "$ref": "#/$defs/positive" },
-        "matched_code": { "type": "string", "pattern": "^[0-9]{5}([0-9]{5}[A-Z]*)?$" }
+        "file": {"$ref": "#/$defs/pdf"},
+        "page": {"$ref": "#/$defs/positive"},
+        "matched_code": {"type": "string", "pattern": "^[0-9]{5}([0-9]{5}[A-Z]*)?$"}
       }
     },
     "choice": {
+      "$ref": "#/$defs/header",
+      "required": ["choice_code", "institute_code", "institute_name", "course_name", "cutoffs"],
+      "properties": {"cutoffs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/cutoff"}}},
+      "unevaluatedProperties": false
+    },
+    "cutoff": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["choice_code", "institute_code", "institute_name", "course_name", "cutoffs"],
+      "required": ["source_row", "page_number", "rank", "score", "quality_status"],
+      "oneOf": [
+        {
+          "required": ["category", "stage", "seat_allocation"],
+          "properties": {"serial_no": false, "merit_exam": false, "allotment_type": false, "seat_type": false}
+        },
+        {
+          "required": ["serial_no", "merit_exam", "allotment_type", "seat_type"],
+          "properties": {"category": false, "stage": false, "seat_allocation": false, "allotment_source": false}
+        }
+      ],
+      "properties": {
+        "source_row": {"$ref": "#/$defs/positive"},
+        "page_number": {"$ref": "#/$defs/positive"},
+        "rank": {"anyOf": [{"$ref": "#/$defs/positive"},{"type": "null"}]},
+        "score": {"anyOf": [{"$ref": "#/$defs/score"},{"type": "null"}]},
+        "category": {"$ref": "#/$defs/text"},
+        "stage": {"$ref": "#/$defs/text"},
+        "seat_allocation": {"$ref": "#/$defs/text"},
+        "serial_no": {"$ref": "#/$defs/positive"},
+        "merit_exam": {"$ref": "#/$defs/text"},
+        "allotment_type": {"$ref": "#/$defs/text"},
+        "seat_type": {"$ref": "#/$defs/text"},
+        "quality_status": {"enum": ["VALID", "WARNING", "HELD"]},
+        "quality_flags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "RANK_SCORE_CONFLICT_ACROSS_ROUNDS",
+              "RANK_SCORE_CONFLICT_WITHIN_REPORT",
+              "UNKNOWN_HOME_UNIVERSITY",
+              "MISSING_PRINTED_MERIT",
+              "REPEATED_SEAT_EXAM_CONTEXT",
+              "CROSS_POOL_ALLOTMENT",
+              "INFERRED_COURSE_MAPPING",
+              "ALLOTMENT_CHOICE_VARIANT",
+              "NO_FINAL_MERIT_MATCH",
+              "MULTIPLE_FINAL_MERIT_MATCHES",
+              "DIPLOMA_MERIT_MATCH",
+              "ALLOTMENT_SCORE_DISAGREEMENT"
+            ]
+          }
+        },
+        "allotment_source": {"$ref": "#/$defs/allotment"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"quality_status": {"const": "VALID"}}},
+          "then": {"properties": {"quality_flags": false, "allotment_source": false}},
+          "else": {
+            "required": ["quality_flags"],
+            "if": {"properties": {"quality_status": {"const": "HELD"}}},
+            "then": {
+              "properties": {
+                "quality_flags": {
+                  "contains": {"enum": ["MISSING_PRINTED_MERIT", "ALLOTMENT_CHOICE_VARIANT", "ALLOTMENT_SCORE_DISAGREEMENT"]}
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "quality_flags": {
+                  "not": {
+                    "contains": {"enum": ["MISSING_PRINTED_MERIT", "ALLOTMENT_CHOICE_VARIANT", "ALLOTMENT_SCORE_DISAGREEMENT"]}
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["quality_flags"],
+            "properties": {"quality_flags": {"contains": {"const": "MISSING_PRINTED_MERIT"}}}
+          },
+          "then": {"required": ["serial_no"], "properties": {"rank": {"type": "null"}, "score": {"type": "null"}}},
+          "else": {"properties": {"rank": {"$ref": "#/$defs/positive"}, "score": {"$ref": "#/$defs/score"}}}
+        },
+        {
+          "if": {
+            "required": ["quality_flags"],
+            "properties": {
+              "quality_flags": {
+                "contains": {"enum": ["INFERRED_COURSE_MAPPING", "NO_FINAL_MERIT_MATCH", "ALLOTMENT_SCORE_DISAGREEMENT"]}
+              }
+            }
+          },
+          "then": {"required": ["allotment_source"]},
+          "else": {"properties": {"allotment_source": false}}
+        }
+      ]
+    },
+    "allotment": {
+      "type": "object",
+      "required": ["file", "page", "choice_code"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {"$ref": "#/$defs/pdf"},
+        "page": {"$ref": "#/$defs/positive"},
+        "choice_code": {"type": "string", "pattern": "^[0-9]{10}[A-Z]*$"}
+      }
+    },
+    "score": {"type": "string", "pattern": "^([0-9]{1,2}\\.[0-9]{7}|100\\.0000000)$"},
+    "header": {
+      "type": "object",
+      "required": ["choice_code", "institute_code", "institute_name", "course_name"],
       "dependentRequired": {
         "course_name_printed": ["course_name_source"],
         "course_name_source": ["course_name_printed"],
@@ -64,40 +210,45 @@
         "institute_name_source": ["institute_name_printed"]
       },
       "properties": {
-        "choice_code": { "type": "string", "pattern": "^[0-9]{10}[A-Z]*$" },
-        "institute_code": { "type": "string", "pattern": "^[0-9]{5}$" },
-        "institute_name": { "$ref": "#/$defs/text" },
-        "course_name": { "$ref": "#/$defs/text" },
-        "status": { "$ref": "#/$defs/text" },
-        "home_university": { "$ref": "#/$defs/text" },
-        "institute_name_printed": { "$ref": "#/$defs/text" },
-        "institute_name_source": { "$ref": "#/$defs/citation" },
-        "course_name_printed": { "$ref": "#/$defs/text" },
-        "course_name_source": { "$ref": "#/$defs/citation" },
-        "home_university_source": { "$ref": "#/$defs/citation", "required": ["matched_code"] },
-        "cutoffs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cutoff" } }
+        "choice_code": {"type": "string", "pattern": "^[0-9]{10}[A-Z]*$"},
+        "institute_code": {"type": "string", "pattern": "^[0-9]{5}$"},
+        "institute_name": {"$ref": "#/$defs/text"},
+        "course_name": {"$ref": "#/$defs/text"},
+        "status": {"$ref": "#/$defs/text"},
+        "home_university": {"anyOf": [{"$ref": "#/$defs/text"},{"type": "null"}]},
+        "institute_name_printed": {"$ref": "#/$defs/text"},
+        "institute_name_source": {"$ref": "#/$defs/citation"},
+        "course_name_printed": {"$ref": "#/$defs/text"},
+        "course_name_source": {"$ref": "#/$defs/citation"},
+        "home_university_source": {"$ref": "#/$defs/citation", "required": ["matched_code"]}
       }
     },
-    "cutoff": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["source_row", "page_number", "rank", "score"],
-      "oneOf": [
-        { "minProperties": 7, "maxProperties": 7, "required": ["category", "stage", "seat_allocation"] },
-        { "minProperties": 8, "maxProperties": 8, "required": ["serial_no", "merit_exam", "allotment_type", "seat_type"] }
-      ],
-      "properties": {
-        "source_row": { "$ref": "#/$defs/positive" },
-        "page_number": { "$ref": "#/$defs/positive" },
-        "rank": { "$ref": "#/$defs/positive" },
-        "score": { "type": "string", "pattern": "^([0-9]{1,2}\\.[0-9]{7}|100\\.0000000)$" },
-        "category": { "$ref": "#/$defs/text" },
-        "stage": { "$ref": "#/$defs/text" },
-        "seat_allocation": { "$ref": "#/$defs/text" },
-        "serial_no": { "$ref": "#/$defs/positive" },
-        "merit_exam": { "$ref": "#/$defs/text" },
-        "allotment_type": { "$ref": "#/$defs/text" },
-        "seat_type": { "$ref": "#/$defs/text" }
+    "quarantine": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["year", "round", "source_file", "seat_pool", "choice_code", "audit_inference", "cutoff"],
+        "properties": {
+          "year": {"type": "integer", "minimum": 2000},
+          "round": {"type": "integer", "minimum": 1, "maximum": 4},
+          "source_file": {"$ref": "#/$defs/pdf"},
+          "seat_pool": {"const": "MH"},
+          "choice_code": {"type": "null"},
+          "audit_inference": {
+            "$ref": "#/$defs/header",
+            "unevaluatedProperties": false,
+            "required": ["status", "home_university"]
+          },
+          "cutoff": {
+            "$ref": "#/$defs/cutoff",
+            "required": ["category", "allotment_source", "quality_flags"],
+            "properties": {
+              "quality_status": {"const": "HELD"},
+              "quality_flags": {"contains": {"const": "ALLOTMENT_CHOICE_VARIANT"}}
+            }
+          }
+        }
       }
     }
   }

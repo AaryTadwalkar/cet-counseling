@@ -1,0 +1,41 @@
+[
+  {
+    "year": 2025,
+    "round": 2,
+    "seat_pool": "MH",
+    "source_file": "2025ENGG_CAP2_CutOff.pdf",
+    "choice_code": null,
+    "audit_inference": {
+      "choice_code": "0676961210",
+      "institute_code": "06769",
+      "institute_name": "Rasiklal M. Dhariwal Sinhgad Technical Institutes Campus, Warje, Pune.",
+      "course_name": "Mechanical Engineering",
+      "status": "Un-Aided",
+      "home_university": "Savitribai Phule Pune University",
+      "home_university_source": {
+        "file": "2025ENGG_CAP1_CutOff.pdf",
+        "page": 1443,
+        "matched_code": "0676961210"
+      }
+    },
+    "cutoff": {
+      "source_row": 30897,
+      "page_number": 1399,
+      "rank": 106400,
+      "score": "64.7131860",
+      "category": "TFWS",
+      "stage": "I",
+      "seat_allocation": "State Level",
+      "allotment_source": {
+        "file": "CAPR-II_06769.pdf",
+        "page": 52,
+        "choice_code": "0676961211T"
+      },
+      "quality_status": "HELD",
+      "quality_flags": [
+        "ALLOTMENT_CHOICE_VARIANT",
+        "INFERRED_COURSE_MAPPING"
+      ]
+    }
+  }
+]

@@ -1,99 +1,160 @@
 {
   "MH": {
-    "schema_version": 1,
-    "year": 2026,
-    "round": 4,
+    "schema_version": 2,
+    "year": 2025,
+    "round": 2,
     "seat_pool": "MH",
-    "source_file": "2026ENGG_CAP4_MH_CutOff.pdf",
+    "source_file": "2025ENGG_CAP2_CutOff.pdf",
     "choices": [
       {
-        "choice_code": "0100219110",
-        "institute_code": "01002",
-        "institute_name": "Government College of Engineering, Amravati",
-        "course_name": "Civil Engineering",
-        "status": "Government Autonomous",
-        "home_university": "Autonomous Institute",
+        "choice_code": "0303651310",
+        "institute_code": "03036",
+        "institute_name": "Institute of Chemical Technology, Matunga, Mumbai",
+        "course_name": "Pharmaceuticals Chemistry and Technology",
+        "status": "Deemed to be University Autonomous",
+        "home_university": null,
         "cutoffs": [
           {
-            "source_row": 1,
-            "page_number": 1,
-            "rank": 32404,
-            "score": "92.3369677",
+            "source_row": 5547,
+            "page_number": 268,
+            "rank": 1049,
+            "score": "99.6526838",
             "category": "GOPENS",
             "stage": "I",
-            "seat_allocation": "State Level"
+            "seat_allocation": "State Level",
+            "quality_status": "WARNING",
+            "quality_flags": [
+              "UNKNOWN_HOME_UNIVERSITY"
+            ]
           },
           {
-            "source_row": 2,
-            "page_number": 1,
-            "rank": 40301,
-            "score": "90.4512103",
-            "category": "GVJS",
+            "source_row": 5548,
+            "page_number": 268,
+            "rank": 37686,
+            "score": "89.6827150",
+            "category": "GSTS",
             "stage": "I",
-            "seat_allocation": "State Level"
+            "seat_allocation": "State Level",
+            "quality_status": "WARNING",
+            "quality_flags": [
+              "UNKNOWN_HOME_UNIVERSITY"
+            ]
           },
           {
-            "source_row": 3,
-            "page_number": 1,
-            "rank": 44969,
-            "score": "89.2656035",
+            "source_row": 5549,
+            "page_number": 268,
+            "rank": 3658,
+            "score": "98.9686469",
+            "category": "GOBCS",
+            "stage": "I",
+            "seat_allocation": "State Level",
+            "quality_status": "WARNING",
+            "quality_flags": [
+              "RANK_SCORE_CONFLICT_ACROSS_ROUNDS",
+              "UNKNOWN_HOME_UNIVERSITY"
+            ]
+          },
+          {
+            "source_row": 5550,
+            "page_number": 268,
+            "rank": 2576,
+            "score": "99.2447908",
             "category": "GSEBCS",
             "stage": "I",
-            "seat_allocation": "State Level"
+            "seat_allocation": "State Level",
+            "quality_status": "WARNING",
+            "quality_flags": [
+              "UNKNOWN_HOME_UNIVERSITY"
+            ]
           },
           {
-            "source_row": 4,
-            "page_number": 1,
-            "rank": 36450,
-            "score": "91.3435037",
+            "source_row": 5551,
+            "page_number": 268,
+            "rank": 1750,
+            "score": "99.4641785",
             "category": "LOPENS",
             "stage": "I",
-            "seat_allocation": "State Level"
+            "seat_allocation": "State Level",
+            "quality_status": "WARNING",
+            "quality_flags": [
+              "UNKNOWN_HOME_UNIVERSITY"
+            ]
           },
           {
-            "source_row": 5,
-            "page_number": 1,
-            "rank": 37480,
-            "score": "91.0694792",
+            "source_row": 5552,
+            "page_number": 268,
+            "rank": 4265,
+            "score": "98.8076099",
+            "category": "LOBCS",
+            "stage": "I",
+            "seat_allocation": "State Level",
+            "quality_status": "WARNING",
+            "quality_flags": [
+              "UNKNOWN_HOME_UNIVERSITY"
+            ]
+          },
+          {
+            "source_row": 5553,
+            "page_number": 268,
+            "rank": 2351,
+            "score": "95.6472486",
             "category": "TFWS",
             "stage": "I",
-            "seat_allocation": "State Level"
-          },
-          {
-            "source_row": 6,
-            "page_number": 1,
-            "rank": 32786,
-            "score": "92.2153383",
-            "category": "ORPHANI",
-            "stage": "VII",
-            "seat_allocation": "State Level"
+            "seat_allocation": "State Level",
+            "allotment_source": {
+              "file": "CAPR-II_03036.pdf",
+              "page": 29,
+              "choice_code": "0303651311T"
+            },
+            "quality_status": "HELD",
+            "quality_flags": [
+              "ALLOTMENT_SCORE_DISAGREEMENT",
+              "NO_FINAL_MERIT_MATCH",
+              "UNKNOWN_HOME_UNIVERSITY"
+            ]
           }
         ]
       }
     ]
   },
   "AI": {
-    "schema_version": 1,
-    "year": 2026,
-    "round": 4,
+    "schema_version": 2,
+    "year": 2025,
+    "round": 2,
     "seat_pool": "AI",
-    "source_file": "2026ENGG_CAP4_AI_CutOff.pdf",
+    "source_file": "2025ENGG_CAP2_AI_CutOff.pdf",
     "choices": [
       {
-        "choice_code": "0110124610",
-        "institute_code": "01101",
-        "institute_name": "Shri Sant Gajanan Maharaj College of Engineering,Shegaon",
-        "course_name": "Information Technology",
+        "choice_code": "0321219110",
+        "institute_code": "03212",
+        "institute_name": "Watumull Institute of Engineering & Technology, Ulhasnagar",
+        "course_name": "Civil Engineering",
         "cutoffs": [
           {
-            "source_row": 1,
-            "page_number": 1,
-            "rank": 18298,
-            "score": "84.8546239",
-            "serial_no": 1,
-            "merit_exam": "JEE",
+            "source_row": 447,
+            "page_number": 32,
+            "rank": 140796,
+            "score": "69.8941051",
+            "serial_no": 447,
+            "merit_exam": "MHT-CET",
             "allotment_type": "AI to AI",
-            "seat_type": "AI"
+            "seat_type": "AI",
+            "quality_status": "VALID"
+          },
+          {
+            "source_row": 448,
+            "page_number": 32,
+            "rank": null,
+            "score": null,
+            "serial_no": 448,
+            "merit_exam": "MHT-CET",
+            "allotment_type": "MI to AI",
+            "seat_type": "MI",
+            "quality_status": "HELD",
+            "quality_flags": [
+              "CROSS_POOL_ALLOTMENT",
+              "MISSING_PRINTED_MERIT"
+            ]
           }
         ]
       }

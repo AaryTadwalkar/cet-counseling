@@ -1,8 +1,8 @@
 """Build a historical backend dataset from independently audited CAP exports.
 
 Verify the PDF and extraction hashes, index same-year evidence, then group
-unambiguous observations by exact choice code. Preserve the original location
-of every value. Emit 16 import documents, a manifest, examples and held rows.
+attributable observations by exact choice code. Preserve the original location
+of every value. Emit 16 import documents, a manifest, examples and non-importable quality indexes.
 """
 import argparse
 import csv
@@ -68,7 +68,8 @@ def references(inputs):
 
     Index university values by choice and by institute, both with matching
     status. Preserve a source page for each distinct value. Record every score
-    for each rank within a report pool, separating the printed AI exam labels.
+    for each rank within a report pool, with its round. Numeric collisions
+    trigger review even across distinct printed exam labels.
     """
     names, universities, scores = defaultdict(dict), defaultdict(dict), defaultdict(set)
     for rows in inputs.values():
@@ -81,8 +82,8 @@ def references(inputs):
                     universities[key, r["status"]].setdefault(r["home_university"], ref)
             rank = r.get("rank", r.get("merit_number"))
             if rank is not None:
-                scores[r["seat_pool"], r.get("merit_exam"), rank].add(r.get("percentile", r.get("merit_score")))
-    return names, universities, {key for key, values in scores.items() if len(values) > 1}
+                scores[r["seat_pool"], rank].add((r["round"], r.get("percentile", r.get("merit_score"))))
+    return names, universities, {key: values for key, values in scores.items() if len({s for _, s in values}) > 1}
 
 
 def choice_fields(row, names, universities):
@@ -97,7 +98,7 @@ def choice_fields(row, names, universities):
     choice = row.get("course_id", row.get("choice_code"))
     longest = max(names[code], key=len)
     if not all(longest.startswith(name) for name in names[code]):
-        return {}, "inconsistent institute names"
+        raise ValueError(f"Inconsistent institute names for {code}")
     fields = dict(choice_code=choice, institute_code=code, institute_name=longest,
                   course_name=row["course_name"])
     if longest != title:
@@ -113,49 +114,169 @@ def choice_fields(row, names, universities):
                 if options:
                     break
             if len(options) != 1:
-                return fields, "no unique same-year home university for this status"
+                return fields, "UNKNOWN_HOME_UNIVERSITY"
             university, ref = next(iter(options.items()))
             fields.update(home_university=university, home_university_source=dict(ref, matched_code=key))
     return fields, None
 
 
-def group(rows, refs, flags, held):
-    """Partition one report into choice groups and explicitly held rows.
+# Legacy single-report signals remain independently reproducible by the PDF audit.
+REASONS = {
+    "same rank with different scores": "RANK_SCORE_CONFLICT_WITHIN_REPORT",
+    "blank printed merit": "MISSING_PRINTED_MERIT",
+    "repeated seat and exam context": "REPEATED_SEAT_EXAM_CONTEXT",
+    "MH seat allocated to All India candidate": "CROSS_POOL_ALLOTMENT",
+    "course inferred from preceding page": "INFERRED_COURSE_MAPPING",
+}
+BLOCKING = {"MISSING_PRINTED_MERIT", "ALLOTMENT_CHOICE_VARIANT", "ALLOTMENT_SCORE_DISAGREEMENT"}
 
-    Use the original one-based array position before filtering. Preserve both
-    seat layouts, encode scores as exact seven-place strings and refuse to
-    round. Return the import document and keep all excluded rows in held.
+
+def merit_evidence(checks):
+    """Read the sparse official-list comparison once for build.
+
+    Bind the review to the exact audited arrays and CSV bytes. Index only
+    the rows needing inspection by PDF and original position. Unreviewed
+    source revisions fail here rather than inheriting stale decisions.
+    """
+    folder = ROOT / "tests"
+    path = folder / "merit_review.csv"
+    sources = json.loads((folder / "merit_sources.json").read_bytes())
+    if (digest(path) != sources["review_sha256"] or
+            sorted(sources["audit_sha256"].values()) != sorted(c["json_sha256"] for c in checks.values())):
+        raise ValueError("Refresh merit evidence for these audit files")
+    with path.open(encoding="utf8") as stream:
+        evidence = {(r["source"], int(r["source_row"])): r for r in csv.DictReader(stream)}
+    with (folder / "allotment_review.csv").open(encoding="utf8") as stream:
+        for ref in csv.DictReader(stream):
+            record = evidence[ref["source"], int(ref["source_row"])]
+            if "allotment" in record or any(record[k] != ref[k] for k in ("rank", "score")):
+                raise ValueError("Duplicate or stale institute comparison")
+            record["allotment"] = ref
+    return evidence
+
+
+def classify(row, item, reasons, conflicts, evidence):
+    """Attach all applicable review flags to one cutoff in group.
+
+    Compare different scores at the same numerical rank, never changes in
+    cutoff rank. Check the two final-list columns independently. A match is
+    evidence only. Check missing pairs and inferred headings against reviewed
+    institute allotments. Return True only for an unsafe choice assignment.
+    """
+    rank, score = item["rank"], item["score"]
+    pairs = conflicts.get((row["seat_pool"], rank), ())
+    if any(rd != row["round"] and value != Decimal(score) for rd, value in pairs):
+        reasons.add("RANK_SCORE_CONFLICT_ACROSS_ROUNDS")
+    if row.get("allotment_type") in ("MH to AI", "MI to AI"):
+        reasons.add("CROSS_POOL_ALLOTMENT")
+    if evidence:
+        if (int(evidence["rank"]), evidence["score"]) != (rank, score):
+            raise ValueError(f"Stale merit comparison {evidence}")
+        exams = [evidence[key] for key in ("pcm_exam", "schedule_iv_exam") if evidence[key]]
+        if not exams:
+            reasons.add("NO_FINAL_MERIT_MATCH")
+        if len(exams) > 1:
+            reasons.add("MULTIPLE_FINAL_MERIT_MATCHES")
+        if "Diploma" in exams:
+            reasons.add("DIPLOMA_MERIT_MATCH")
+    elif pairs:
+        raise ValueError("Missing final-list check for a rank collision")
+    if any(rd == row["round"] and value != Decimal(score) for rd, value in pairs):
+        reasons.add("RANK_SCORE_CONFLICT_WITHIN_REPORT")
+    if row.get("inferred_course") or "NO_FINAL_MERIT_MATCH" in reasons:
+        ref = (evidence or {}).get("allotment")
+        if not ref or ref["seat"] != ("MI-MH" if row["category"] == "MI" else row["category"]):
+            raise ValueError("Unreviewed allotment or mismatched seat")
+        if ref["allotment_score"] != score:
+            reasons.add("ALLOTMENT_SCORE_DISAGREEMENT")
+        # A printed cutoff header remains authoritative for grouping. Only
+        # an inferred header can leave the cutoff choice unresolved.
+        if row.get("inferred_course") and ref["choice_code"] != row["course_id"]:
+            reasons.add("ALLOTMENT_CHOICE_VARIANT")
+        item["allotment_source"] = dict(file=ref["file"], page=int(ref["page"]), choice_code=ref["choice_code"])
+    item["quality_status"] = "HELD" if reasons & BLOCKING else "WARNING" if reasons else "VALID"
+    if reasons:
+        item["quality_flags"] = sorted(reasons)
+    return "ALLOTMENT_CHOICE_VARIANT" in reasons
+
+
+def group(rows, refs, flags, evidence, quarantine):
+    """Build one report and isolate only the unresolved choice variant.
+
+    Preserve one-based source identity, pool-specific details and exact
+    seven-place strings. Allow only printed AI blanks as paired nulls.
+    Keep attributed holds in their choice. Quarantine stores the raw
+    inference separately from the corroborating allotment evidence.
     """
     names, universities, conflicts = refs
-    first = rows[0]
-    meta = {k: first[k] for k in ("year", "round", "seat_pool", "source_file")}
+    meta = {k: rows[0][k] for k in ("year", "round", "seat_pool", "source_file")}
     choices = {}
     for pos, r in enumerate(rows, 1):
         rank = r.get("rank", r.get("merit_number"))
         score = r.get("percentile", r.get("merit_score"))
-        reasons = list(flags.get(pos, []))
-        if (r["seat_pool"], r.get("merit_exam"), rank) in conflicts and "same rank with different scores" not in reasons:
-            reasons.append("rank has different scores across rounds")
+        reasons = {REASONS[label] for label in flags.get(pos, [])}
+        blank = "MISSING_PRINTED_MERIT" in reasons
+        if blank:
+            if r["seat_pool"] != "AI" or rank is not None or score is not None:
+                raise ValueError(f"Unexpected merit blank in {meta} row {pos}")
+        elif not rank or score is None or not 0 <= score <= 100 or Decimal(f"{score:.7f}") != score:
+            raise ValueError(f"Invalid merit in {meta} row {pos}")
+        detail = ("category", "stage", "seat_allocation") if r["seat_pool"] == "MH" else (
+            "serial_no", "merit_exam", "allotment_type", "seat_type")
+        item = dict(source_row=pos, page_number=r["page_number"], rank=rank,
+                    score=None if blank else f"{score:.7f}")
+        item.update({k: r[k] for k in detail})
         header, issue = choice_fields(r, names, universities)
         if issue:
-            reasons.append(issue)
-        if reasons:
-            held.append(dict(source_row=pos, reasons=reasons,
-                             observation={k: str(v) if isinstance(v, Decimal) else v for k, v in r.items()}))
+            reasons.add(issue)
+        if classify(r, item, reasons, conflicts, evidence.get((r["source_file"], pos))):
+            quarantine.append(dict(**meta, choice_code=None, audit_inference=header, cutoff=item))
             continue
-        if not rank or score is None or not 0 <= score <= 100 or Decimal(f"{score:.7f}") != score:
-            raise ValueError(f"Unreviewed invalid merit in {meta} row {pos}")
         code = header["choice_code"]
         if code not in choices:
             choices[code] = dict(header, cutoffs=[])
         elif any(choices[code].get(k) != v for k, v in header.items()):
             raise ValueError(f"Conflicting choice {code}")
-        detail = ("category", "stage", "seat_allocation") if r["seat_pool"] == "MH" else (
-            "serial_no", "merit_exam", "allotment_type", "seat_type")
-        cutoff = dict(source_row=pos, page_number=r["page_number"], rank=rank, score=f"{score:.7f}")
-        cutoff.update({k: r[k] for k in detail})
-        choices[code]["cutoffs"].append(cutoff)
-    return dict(schema_version=1, **meta, choices=list(choices.values()))
+        choices[code]["cutoffs"].append(item)
+    return dict(schema_version=2, **meta, choices=list(choices.values()))
+
+
+def summarize(doc, isolated, indexes):
+    """Derive per-report counts and non-importable pointers for build.
+
+    Visit the primary and quarantine partitions exactly once. Count HELD
+    across both and record the quarantine subset explicitly. Multiple reasons
+    increment several flag counts but only one state. Never copy scores into
+    the review indexes.
+    """
+    primary = [(c["choice_code"], item) for c in doc["choices"] for item in c["cutoffs"]]
+    states, flags = Counter(VALID=0, WARNING=0, HELD=0), Counter()
+    for code, item in primary + [(None, entry["cutoff"]) for entry in isolated]:
+        status = item["quality_status"]
+        states[status] += 1
+        if status != "VALID":
+            flags.update(item["quality_flags"])
+            indexes[status].append(dict(source_file=doc["source_file"], choice_code=code,
+                                        location="primary" if code else "quarantine",
+                                        **{k: item[k] for k in ("source_row", "page_number",
+                                                                "quality_status", "quality_flags")}))
+    return dict(original=states.total(), observations=len(primary), quarantined=len(isolated),
+                quality_status=states, quality_flags=flags)
+
+
+def aggregate(entries):
+    """Combine disjoint report summaries for build by year, round or release.
+
+    Sum partition sizes separately from state and flag counters. Return
+    ordinary JSON-ready totals including zero state counts.
+    """
+    result = {key: sum(e[key] for e in entries) for key in ("original", "observations", "quarantined")}
+    for key in ("quality_status", "quality_flags"):
+        counts = Counter()
+        for entry in entries:
+            counts.update(entry[key])
+        result[key] = counts
+    return result
 
 
 def build(destination):
@@ -170,9 +291,12 @@ def build(destination):
     with (ROOT / "tests/review.csv").open(encoding="utf8") as stream:
         for r in csv.DictReader(stream):
             flags[r["source"]][int(r["row_1based"])] = r["reason"].split(" | ")
-    if len(checks) != 16 or {p.name for p in (ROOT / "data/RAW").glob("*.pdf")} != checks.keys():
+    if (len(checks) != 16 or {p.name for p in (ROOT / "data/RAW").glob("*.pdf")} != checks.keys()
+            or set(flags) - checks.keys() or len(list(SOURCE.glob("*.json"))) != 16):
         raise ValueError("Unexpected source inventory")
-    held, entries, examples = [], [], {}
+    evidence = merit_evidence(checks)
+    quarantine, entries, examples = [], [], {}
+    indexes = {"HELD": [], "WARNING": []}
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as temp:
         stage = Path(temp)
@@ -180,32 +304,43 @@ def build(destination):
             inputs = read_inputs(year, checks, flags)
             refs = references(inputs)
             for filename, rows in inputs.items():
-                before = len(held)
-                doc = group(rows, refs, flags[rows[0]["source_file"]], held)
-                total = sum(len(c["cutoffs"]) for c in doc["choices"])
-                if total + len(held) - before != len(rows) or not total:
+                before = len(quarantine)
+                doc = group(rows, refs, flags[rows[0]["source_file"]], evidence, quarantine)
+                counts = summarize(doc, quarantine[before:], indexes)
+                if counts["original"] != len(rows) or not counts["observations"]:
                     raise ValueError(f"Unreconciled {filename}")
                 relative = f"{year}/{filename}"
                 write(stage / relative, doc)
                 check = checks[doc["source_file"]]
-                entries.append(dict(path=relative, sha256=digest(stage / relative),
-                                    source_file=doc["source_file"], pdf_sha256=check["pdf_sha256"],
-                                    audit_sha256=check["json_sha256"], choices=len(doc["choices"]),
-                                    observations=total, held=len(held) - before))
-                if year == 2026 and doc["round"] == 4:
-                    examples[doc["seat_pool"]] = dict(doc, choices=[doc["choices"][0]])
-        summary = dict(schema_version=1, purpose="historical_cutoffs", files=entries,
-                       observations=sum(e["observations"] for e in entries), held=len(held),
-                       reasons=Counter(s for item in held for s in item["reasons"]))
-        write(stage / "quality/held.json", held)
-        write(stage / "examples.json", examples)
-        summary["held_sha256"] = digest(stage / "quality/held.json")
-        write(stage / "manifest.json", summary)
+                entries.append(dict(path=relative, year=year, round=doc["round"], seat_pool=doc["seat_pool"],
+                                    sha256=digest(stage / relative), source_file=doc["source_file"],
+                                    pdf_sha256=check["pdf_sha256"], audit_sha256=check["json_sha256"],
+                                    choices=len(doc["choices"]), **counts))
+                if year == 2025 and doc["round"] == 2:
+                    code = "0321219110" if doc["seat_pool"] == "AI" else "0303651310"
+                    sample, = [c for c in doc["choices"] if c["choice_code"] == code]
+                    examples[doc["seat_pool"]] = dict(doc, choices=[sample])
+        totals = dict(schema_version=2, **aggregate(entries))
+        totals["by_year"] = {str(y): aggregate([e for e in entries if e["year"] == y]) for y in (2025, 2026)}
+        totals["by_round"] = {f"{y}_CAP{rd}": aggregate([e for e in entries if (e["year"], e["round"]) == (y, rd)])
+                              for y in (2025, 2026) for rd in range(1, 5)}
+        extras = {"examples.json": examples, "quality/held.json": indexes["HELD"],
+                  "quality/warnings.json": indexes["WARNING"], "quality/summary.json": totals,
+                  "quality/quarantine.json": quarantine}
+        for path, value in extras.items():
+            write(stage / path, value)
+        manifest = dict(**totals, purpose="historical_cutoffs", files=entries,
+                        quarantine_path="quality/quarantine.json",
+                        non_import_sha256={path: digest(stage / path) for path in extras},
+                        merit_evidence_sha256=digest(ROOT / "tests/merit_sources.json"),
+                        allotment_evidence_sha256=digest(ROOT / "tests/allotment_review.csv"))
+        write(stage / "manifest.json", manifest)
         for path in sorted(stage.rglob("*.json"), key=lambda p: p.name == "manifest.json"):
             output = destination / path.relative_to(stage)
             output.parent.mkdir(parents=True, exist_ok=True)
             path.replace(output)
-    print(f"{len(entries)} files, {summary['observations']} observations, {len(held)} held")
+    print(f"{len(entries)} files, {totals['observations']} primary, {len(quarantine)} quarantined",
+          dict(totals["quality_status"]))
 
 
 if __name__ == "__main__":

@@ -49,7 +49,24 @@ Run from the project root using Python 3.11 with pdfplumber 0.11.11 and pypdfium
 
 The first command runs six focused regressions against real pages and malformed inputs. The second reads every source and export, then regenerates the two evidence files. Use `-m unittest discover -s tests` for the regressions, full PDF comparison and backend partition checks without rewriting reports.
 
-After source acceptance, rebuild the backend files with `scripts/build_cutoffs.py` and run `python -B -m unittest discover -s tests -p test_backend_json.py`. The 497 flags above cover single-report checks. Cross-round comparisons and missing university evidence expand the held set to 1,814 distinct observations. See the [backend manifest](../data/json/manifest.json).
+## Historical release v2
+
+Use Python 3.11, the PDF dependencies above and jsonschema 4.25.1. From the project root run the following commands to rebuild the derived package and run the complete suite.
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts/build_cutoffs.py
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+```
+
+The [release tests](test_backend_json.py) independently recompute flags, verify every source locator and enrichment, validate the reports, examples and quarantine against the schema and compare a temporary rebuild byte for byte. The 497 single-report review rows remain in the audit. Final holds are now decided by the [v2 policy](../data/json/README.md). The [investigation](../data/json/QUALITY_REVIEW.md) reconciles all 1,814 previous holds and documents the evidence for the 76 current ones.
+
+### Optional external verification
+
+Routine builds are offline. [merit_sources.json](merit_sources.json) lists the eight public final merit PDFs by official basename, URL and SHA-256, as well as the 16 audit hashes. The [sparse comparison](merit_review.csv) records one row per source locator for numeric review cases. It excludes ordinary single matches unless flagged. A blank list column means no exact rank and score pair on that list. The PCB filename denotes the Schedule IV list, including some PCM scores.
+
+For an independent replay, use temporary local copies of those eight files and a separate Python environment with PyMuPDF 2.3. Run `python tests/review_merits.py PATH_TO_LISTS --output PATH_TO_EMPTY_REVIEW_FOLDER`. Compare both outputs with the two checked-in files before accepting a revision. The reader uses coordinates specific to these publications. Keep candidate data out of the project.
+
+[allotment_review.csv](allotment_review.csv) contains only the 62 disagreements and six page-break checks. For each row open the [2025 institute report](https://fe2025.mahacet.org/StaticPages/frmInstituteWiseAllotmentList) for the specified institute and round. The URL is `https://fe2025.mahacet.org/CAP-{roman}/{file}`. Verify its hash, go to the physical page, and check the programme, seat, rank and score together. A TFWS allotment can have a separate code. Confirm the alternative score against the listed merit page. The CSV records corroboration only. Never replace cutoff values with these numbers. Retain a new review snapshot if any official revision changes.
 
 For a fresh extraction use a separate empty staging directory. Extract MH first so AI can resolve titles. The commands leave the current exports in place.
 

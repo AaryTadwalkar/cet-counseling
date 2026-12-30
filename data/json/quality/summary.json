@@ -1,0 +1,211 @@
+{
+  "schema_version": 2,
+  "original": 217721,
+  "observations": 217720,
+  "quarantined": 1,
+  "quality_status": {
+    "VALID": 215410,
+    "WARNING": 2235,
+    "HELD": 76
+  },
+  "quality_flags": {
+    "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 1183,
+    "RANK_SCORE_CONFLICT_WITHIN_REPORT": 458,
+    "ALLOTMENT_SCORE_DISAGREEMENT": 62,
+    "NO_FINAL_MERIT_MATCH": 62,
+    "UNKNOWN_HOME_UNIVERSITY": 297,
+    "INFERRED_COURSE_MAPPING": 6,
+    "ALLOTMENT_CHOICE_VARIANT": 1,
+    "CROSS_POOL_ALLOTMENT": 199,
+    "MISSING_PRINTED_MERIT": 13,
+    "DIPLOMA_MERIT_MATCH": 37,
+    "REPEATED_SEAT_EXAM_CONTEXT": 10,
+    "MULTIPLE_FINAL_MERIT_MATCHES": 250
+  },
+  "by_year": {
+    "2025": {
+      "original": 106104,
+      "observations": 106103,
+      "quarantined": 1,
+      "quality_status": {
+        "VALID": 104948,
+        "WARNING": 1080,
+        "HELD": 76
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 553,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 222,
+        "ALLOTMENT_SCORE_DISAGREEMENT": 62,
+        "NO_FINAL_MERIT_MATCH": 62,
+        "UNKNOWN_HOME_UNIVERSITY": 297,
+        "INFERRED_COURSE_MAPPING": 6,
+        "ALLOTMENT_CHOICE_VARIANT": 1,
+        "CROSS_POOL_ALLOTMENT": 110,
+        "MISSING_PRINTED_MERIT": 13,
+        "DIPLOMA_MERIT_MATCH": 8,
+        "REPEATED_SEAT_EXAM_CONTEXT": 8
+      }
+    },
+    "2026": {
+      "original": 111617,
+      "observations": 111617,
+      "quarantined": 0,
+      "quality_status": {
+        "VALID": 110462,
+        "WARNING": 1155,
+        "HELD": 0
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 630,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 236,
+        "MULTIPLE_FINAL_MERIT_MATCHES": 250,
+        "CROSS_POOL_ALLOTMENT": 89,
+        "DIPLOMA_MERIT_MATCH": 29,
+        "REPEATED_SEAT_EXAM_CONTEXT": 2
+      }
+    }
+  },
+  "by_round": {
+    "2025_CAP1": {
+      "original": 36360,
+      "observations": 36360,
+      "quarantined": 0,
+      "quality_status": {
+        "VALID": 36112,
+        "WARNING": 232,
+        "HELD": 16
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 164,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 106,
+        "ALLOTMENT_SCORE_DISAGREEMENT": 16,
+        "NO_FINAL_MERIT_MATCH": 16
+      }
+    },
+    "2025_CAP2": {
+      "original": 35211,
+      "observations": 35210,
+      "quarantined": 1,
+      "quality_status": {
+        "VALID": 34832,
+        "WARNING": 349,
+        "HELD": 30
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 175,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 72,
+        "ALLOTMENT_SCORE_DISAGREEMENT": 19,
+        "NO_FINAL_MERIT_MATCH": 19,
+        "UNKNOWN_HOME_UNIVERSITY": 133,
+        "INFERRED_COURSE_MAPPING": 6,
+        "ALLOTMENT_CHOICE_VARIANT": 1,
+        "CROSS_POOL_ALLOTMENT": 13,
+        "MISSING_PRINTED_MERIT": 10
+      }
+    },
+    "2025_CAP3": {
+      "original": 19435,
+      "observations": 19435,
+      "quarantined": 0,
+      "quality_status": {
+        "VALID": 19217,
+        "WARNING": 203,
+        "HELD": 15
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 113,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 30,
+        "ALLOTMENT_SCORE_DISAGREEMENT": 15,
+        "NO_FINAL_MERIT_MATCH": 15,
+        "UNKNOWN_HOME_UNIVERSITY": 71,
+        "CROSS_POOL_ALLOTMENT": 7
+      }
+    },
+    "2025_CAP4": {
+      "original": 15098,
+      "observations": 15098,
+      "quarantined": 0,
+      "quality_status": {
+        "VALID": 14787,
+        "WARNING": 296,
+        "HELD": 15
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 101,
+        "ALLOTMENT_SCORE_DISAGREEMENT": 12,
+        "NO_FINAL_MERIT_MATCH": 12,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 14,
+        "UNKNOWN_HOME_UNIVERSITY": 93,
+        "CROSS_POOL_ALLOTMENT": 90,
+        "DIPLOMA_MERIT_MATCH": 8,
+        "REPEATED_SEAT_EXAM_CONTEXT": 8,
+        "MISSING_PRINTED_MERIT": 3
+      }
+    },
+    "2026_CAP1": {
+      "original": 38063,
+      "observations": 38063,
+      "quarantined": 0,
+      "quality_status": {
+        "VALID": 37725,
+        "WARNING": 338,
+        "HELD": 0
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 185,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 104,
+        "MULTIPLE_FINAL_MERIT_MATCHES": 74
+      }
+    },
+    "2026_CAP2": {
+      "original": 36144,
+      "observations": 36144,
+      "quarantined": 0,
+      "quality_status": {
+        "VALID": 35826,
+        "WARNING": 318,
+        "HELD": 0
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 184,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 74,
+        "CROSS_POOL_ALLOTMENT": 10,
+        "MULTIPLE_FINAL_MERIT_MATCHES": 72
+      }
+    },
+    "2026_CAP3": {
+      "original": 21311,
+      "observations": 21311,
+      "quarantined": 0,
+      "quality_status": {
+        "VALID": 21091,
+        "WARNING": 220,
+        "HELD": 0
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 144,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 38,
+        "MULTIPLE_FINAL_MERIT_MATCHES": 55,
+        "CROSS_POOL_ALLOTMENT": 5
+      }
+    },
+    "2026_CAP4": {
+      "original": 16099,
+      "observations": 16099,
+      "quarantined": 0,
+      "quality_status": {
+        "VALID": 15820,
+        "WARNING": 279,
+        "HELD": 0
+      },
+      "quality_flags": {
+        "RANK_SCORE_CONFLICT_ACROSS_ROUNDS": 117,
+        "CROSS_POOL_ALLOTMENT": 74,
+        "RANK_SCORE_CONFLICT_WITHIN_REPORT": 20,
+        "DIPLOMA_MERIT_MATCH": 29,
+        "MULTIPLE_FINAL_MERIT_MATCHES": 49,
+        "REPEATED_SEAT_EXAM_CONTEXT": 2
+      }
+    }
+  }
+}

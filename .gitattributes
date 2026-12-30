@@ -1,3 +1,6 @@
 # Keep the byte hashes recorded in the audit and import manifest stable on Windows.
 data/extracted/*.json text eol=lf
 data/json/**/*.json text eol=lf
+tests/merit_review.csv text eol=lf
+tests/merit_sources.json text eol=lf
+tests/allotment_review.csv text eol=lf

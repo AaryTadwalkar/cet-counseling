@@ -5,4 +5,4 @@ The separate [2027 career roadmap](../docs/CAREER_ROADMAP_2027.md) starts 4 Janu
 
 All 16 historical CAP exports in data/extracted passed the independent PDF audit (DEC-001, DEC-002). See tests/README.md for fields, commands and limitations.
 
-Use only the 16 paths in data/json/manifest.json for backend imports. 215,907 observations are included and 1,814 held separately, including all 497 single-file flags. A reviewed current catalogue, mappings and comparison rules are still needed for real cases. The old sample lives under data/legacy.
+DEC-007 closes historical data preparation with [v2](../data/json/README.md). The 16 manifest paths contain 217,720 observations including 75 holds. One more is in restricted quarantine. The complete split is 215,410 VALID, 2,235 WARNING and 76 HELD. All 10 tests passed. Read the [independent review](../data/json/QUALITY_REVIEW.md) before interpreting scores. Never import quality indexes. Exclude holds and default-deny warnings for calculations. Catalogue, mapping and eligibility approval remain separate. No database or application work was started.
