@@ -2,7 +2,7 @@
   {
     "source": "2025ENGG_CAP1_CutOff.pdf",
     "pdf_sha256": "ee8b652ca88f2f3f52062d58860d59b7a6367be7d4c752d3e8d238e57ae8f10e",
-    "json_sha256": "4c24508f467f5766346e4df6b3a537dc662552ada932a73bbb2f94e9b5b07152",
+    "json_sha256": "d4d18ff371ac89a31239f032d5bab8f726ddda774573e54181143ecfffd039e4",
     "pages": 1566,
     "tables": 5762,
     "rows": 34433,
@@ -13,7 +13,7 @@
   {
     "source": "2025ENGG_CAP2_CutOff.pdf",
     "pdf_sha256": "2c885e124ca8091f55c67f5088c7c886b3fc8b04d4fff9b050fc07a5caa96c61",
-    "json_sha256": "19f400096ed3d05c47011820c457129ccc913d0013ecf26b1f77c0626266a641",
+    "json_sha256": "f0a755adce53eed429dea35799342a9523a2d818fbbad0b43edc86dd1e8a2a40",
     "pages": 1516,
     "tables": 5401,
     "rows": 33463,
@@ -22,7 +22,7 @@
   {
     "source": "2025ENGG_CAP3_CutOff.pdf",
     "pdf_sha256": "2b61a2e3f8229f2cee8d9ee4e6c1ff7117eebf82ee3b2105608ef98a65588d7f",
-    "json_sha256": "a9feb894413de4ca56f18234c9165a6f8195e1fa926fd3619409f1d384aeacde",
+    "json_sha256": "9d839326055b510fc747ad4516f28d17c2e880442cb6d9397b363a4e916e7f2b",
     "pages": 1359,
     "tables": 4815,
     "rows": 17983,
@@ -31,7 +31,7 @@
   {
     "source": "2025ENGG_CAP4_CutOff.pdf",
     "pdf_sha256": "58ca7fe5ca89dc7a4ac559f5efdd34804a62333d51ca2736ec6389bdd09471ac",
-    "json_sha256": "6cd37fa6141be9cf8d79b54f30b33c8759105ac7ce7b9bbc77b6e7afc780dea1",
+    "json_sha256": "a94989fda73730e6b377c1e5e51578409ae17f8d441502271eba131e81869596",
     "pages": 1234,
     "tables": 4379,
     "rows": 13745,
@@ -40,7 +40,7 @@
   {
     "source": "2026ENGG_CAP1_MH_CutOff_V1.pdf",
     "pdf_sha256": "c8e0b040da945bf58a28b22221946b2b1b0cbc5065d30b0f6867919c552fe1f3",
-    "json_sha256": "438e4d7ddfe79919e1cbd0e8a6eead7f9f77d1124ca2eb29e674bad3dc98d80f",
+    "json_sha256": "19a3e5d39d7d0ab1d6b6da17ca3b2fac7e63a3cd7aa9226ca083b40a8b287175",
     "pages": 1580,
     "tables": 5750,
     "rows": 36059,
@@ -51,7 +51,7 @@
   {
     "source": "2026ENGG_CAP2_MH_CutOff.pdf",
     "pdf_sha256": "8b7c41c0a52cf6278ae7fecb27d1d452d832d00ceb085e252c5b7c9029191427",
-    "json_sha256": "65fa94302184fdcabae5b153cf55341822132d3799fd7d2dc164b0733152aece",
+    "json_sha256": "b614ae93a7ae2fbb9ec510309939d1afadefe428fc096007b54656990f7a11b1",
     "pages": 1540,
     "tables": 5402,
     "rows": 34391,
@@ -62,7 +62,7 @@
   {
     "source": "2026ENGG_CAP3_MH_CutOff.pdf",
     "pdf_sha256": "112ff9fd5224d9fb704db2ce0de37947ae626680c0ebc1bcd00ad0fd653a3014",
-    "json_sha256": "b3b78e2ad67aa63513d55f74e04533b9854c490afc4ddf5a04d3bd30d9b89d0c",
+    "json_sha256": "493db81dc899f0ccad133d36fdb9e51e551190e1574d32bbb77ee8a57a152434",
     "pages": 1415,
     "tables": 4955,
     "rows": 19839,
@@ -73,7 +73,7 @@
   {
     "source": "2026ENGG_CAP4_MH_CutOff.pdf",
     "pdf_sha256": "84c5f413530e0b877090465861b986fff7e1a2a818ccd5e6a5981710e8710a84",
-    "json_sha256": "af7b110a26f5202e89a2a9e50e4e3b32b451bb2db0e5072986071a5515b49f1d",
+    "json_sha256": "aa16ec74faa2b73f3c21eb813287128e1f3a60e61ecb6e4a67e4de868586b9e9",
     "pages": 1275,
     "tables": 4544,
     "rows": 14764,
@@ -82,7 +82,7 @@
   {
     "source": "2025ENGG_CAP1_AI_CutOff.pdf",
     "pdf_sha256": "95dec21e708aeeadd48d27e1e50ce1ead08f8ebcfe2b6b4eee444116bdab47c4",
-    "json_sha256": "1a365e7ea94c1856631a619344a940d554704b64ca2510f67314006ebeec0dbd",
+    "json_sha256": "a18d5549a080641a8f6368cc5b6406f81b640d862d9068e710d5e6e96cb197fb",
     "pages": 138,
     "tables": 138,
     "rows": 1927,
@@ -92,7 +92,7 @@
   {
     "source": "2025ENGG_CAP2_AI_CutOff.pdf",
     "pdf_sha256": "f95e73027de07c312d163b8f6329e9c86abe6140f0d511fcb4c68d15caa48057",
-    "json_sha256": "f4f72859dcc97602b4adf99e30a13a840b89392b26d5046b8b73d12514931713",
+    "json_sha256": "2ee7ce8a2b9a419e7936ef047ad756b186545b63d6eec399dbf6e65f683c78b5",
     "pages": 125,
     "tables": 125,
     "rows": 1748,
@@ -103,7 +103,7 @@
   {
     "source": "2025ENGG_CAP3_AI_CutOff.pdf",
     "pdf_sha256": "719a98a98d43311c153925131fe62a504a4c8f93b922e50de61fa69d64bf4d55",
-    "json_sha256": "c197f766a5042e2a20991a8ca38ca98db6e9eaf2513f614f238a4ad6379b0be4",
+    "json_sha256": "4e4a81134a579fbc63db3be343bdd365fa4dc2cc1277675b4aab24859715a820",
     "pages": 104,
     "tables": 104,
     "rows": 1452,
@@ -113,7 +113,7 @@
   {
     "source": "2025ENGG_CAP4_AI_CutOff.pdf",
     "pdf_sha256": "2d9546975769c81f2de04cfba265424f0a083851aee1ac367b82ec58bf3ba68e",
-    "json_sha256": "49011e9b511d60a590bcda30115c9cfcb5fdf5aba9a0a95299dd48fb0f228853",
+    "json_sha256": "424412cc99162ce5e17cbc1fc102f037476f5b6b618aea427897b5ccdc2f21df",
     "pages": 97,
     "tables": 97,
     "rows": 1353,
@@ -124,7 +124,7 @@
   {
     "source": "2026ENGG_CAP1_AI_CutOff.pdf",
     "pdf_sha256": "9c89832627f09c01330b44168d8e1f5321f74181b0b461ced0fdc4f4f0946f85",
-    "json_sha256": "c2f00c7ad8929d3712db4f5bf20196cb2b6239d1f5f59fb004ec5958c9fe3b6c",
+    "json_sha256": "cb36fc8e2595fd1d0d00a709efd3b259e1bda4cf8177551245e15fdd9efa4d93",
     "pages": 144,
     "tables": 144,
     "rows": 2004,
@@ -134,7 +134,7 @@
   {
     "source": "2026ENGG_CAP2_AI_CutOff.pdf",
     "pdf_sha256": "6815ec9c7391e7924e73f5d8d109cef703620d4df9ad126b95e4220fd6c5e6a4",
-    "json_sha256": "c49ad669985a1516e0f55ad832fc5e1a21bcfa09e224ca6e83391bf52d0c4a5c",
+    "json_sha256": "a2679a24733159b00ae244f78b1d0e55f7871fbd4cb421cb0408c65277cd7217",
     "pages": 126,
     "tables": 126,
     "rows": 1753,
@@ -144,7 +144,7 @@
   {
     "source": "2026ENGG_CAP3_AI_CutOff.pdf",
     "pdf_sha256": "bb8add06029af9cd672094c18d30c2c512ddd9d23fe0cd1cd1e4afd034bb122b",
-    "json_sha256": "8815da7e3812a9e7a5261af9d060ef8fd8208fb297cea5df6bc3a3da75305a0d",
+    "json_sha256": "6e510e77a94c2eccb74a1c8f30bce32b85c182e236a54c900a7364a61861d3f2",
     "pages": 106,
     "tables": 106,
     "rows": 1472,
@@ -154,7 +154,7 @@
   {
     "source": "2026ENGG_CAP4_AI_CutOff.pdf",
     "pdf_sha256": "8fb2c6dfef0ef9d3c71087167c0b79898d144e7221e7d51392eceddbaf4aa1aa",
-    "json_sha256": "42c420d38a3e870b6f72fa8d2f337a6155e9225222b6c00042ae2272f86e80cd",
+    "json_sha256": "6f1c98406372bf55dc228773c39369c10199f894551563b898281f123e9d6fe3",
     "pages": 96,
     "tables": 96,
     "rows": 1335,

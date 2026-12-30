@@ -73,22 +73,28 @@ def extract(path: Path, pool: str, parse_page, max_pages: int | None = None) -> 
     return rows
 
 
+def export_name(path: Path) -> str:
+    """Name a CLI export using year, CAP round and explicit report pool.
+
+    Source names vary across years. The complete original filename, including
+    the revision, stays inside the data while both readers use one JSON name.
+    """
+    meta = source(path)
+    return f"{meta['year']}_CAP{meta['round']}_{meta['seat_pool']}.json"
+
+
 def save_to_json(records: list[dict], output_path: Path) -> None:
     """Stage the CLI's complete UTF-8 array beside its destination.
 
-    One record per line keeps diffs readable. Rename only after closing the
+    Indent fields for inspection. Rename only after closing the
     temporary file, leaving existing exports intact on serialization errors.
     """
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = NamedTemporaryFile("w", dir=output_path.parent, encoding="utf8", delete=False)
+    tmp = NamedTemporaryFile("w", dir=output_path.parent, encoding="utf8", newline="\n", delete=False)
     try:
         with tmp:
-            tmp.write("[\n")
-            for i, row in enumerate(records):
-                if i:
-                    tmp.write(",\n")
-                tmp.write(json.dumps(row, ensure_ascii=False, allow_nan=False))
-            tmp.write("\n]\n")
+            json.dump(records, tmp, ensure_ascii=False, allow_nan=False, indent=2)
+            tmp.write("\n")
         Path(tmp.name).replace(output_path)
     finally:
         Path(tmp.name).unlink(missing_ok=True)
@@ -108,9 +114,11 @@ def run(pool: str, importer, finalize=None) -> None:
     paths = args.pdfs or [p for p in sorted(RAW.glob("*.pdf")) if source(p)["seat_pool"] == pool]
     if not paths:
         parser.error(f"No {pool} PDFs in {RAW}")
+    if len({export_name(p) for p in paths}) != len(paths):
+        parser.error("Select only one revision of each year, round and pool")
     for path in paths:
         rows = importer(path)
         if finalize:
             finalize(rows, args.output)
-        save_to_json(rows, args.output / (path.stem + ".json"))
+        save_to_json(rows, args.output / export_name(path))
         print(path.name, len(rows), flush=True)

@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "purpose": "historical_cutoffs",
+  "files": [
+    {
+      "path": "2025/2025_CAP1_MH.json",
+      "sha256": "c3d4774e43fcb7c2ff120d0166ea5c834e339534bc82840c7b744258a1d670d2",
+      "source_file": "2025ENGG_CAP1_CutOff.pdf",
+      "pdf_sha256": "ee8b652ca88f2f3f52062d58860d59b7a6367be7d4c752d3e8d238e57ae8f10e",
+      "audit_sha256": "d4d18ff371ac89a31239f032d5bab8f726ddda774573e54181143ecfffd039e4",
+      "choices": 2179,
+      "observations": 34195,
+      "held": 238
+    },
+    {
+      "path": "2025/2025_CAP1_AI.json",
+      "sha256": "dfdac4781765fbaa6aad8577c9b675da46a0d8d8a08f0c2006f6f05699a2bfc0",
+      "source_file": "2025ENGG_CAP1_AI_CutOff.pdf",
+      "pdf_sha256": "95dec21e708aeeadd48d27e1e50ce1ead08f8ebcfe2b6b4eee444116bdab47c4",
+      "audit_sha256": "a18d5549a080641a8f6368cc5b6406f81b640d862d9068e710d5e6e96cb197fb",
+      "choices": 1914,
+      "observations": 1927,
+      "held": 0
+    },
+    {
+      "path": "2025/2025_CAP2_MH.json",
+      "sha256": "5fe3cd98dbdc1f09376a4b6dd54a0513b99b700b228a6f1c90e665030c134b60",
+      "source_file": "2025ENGG_CAP2_CutOff.pdf",
+      "pdf_sha256": "2c885e124ca8091f55c67f5088c7c886b3fc8b04d4fff9b050fc07a5caa96c61",
+      "audit_sha256": "f0a755adce53eed429dea35799342a9523a2d818fbbad0b43edc86dd1e8a2a40",
+      "choices": 2138,
+      "observations": 33111,
+      "held": 352
+    },
+    {
+      "path": "2025/2025_CAP2_AI.json",
+      "sha256": "2b94b0d9ac86146a931c4d72b56be05b9331584f0a265a08144b9ace5a802677",
+      "source_file": "2025ENGG_CAP2_AI_CutOff.pdf",
+      "pdf_sha256": "f95e73027de07c312d163b8f6329e9c86abe6140f0d511fcb4c68d15caa48057",
+      "audit_sha256": "2ee7ce8a2b9a419e7936ef047ad756b186545b63d6eec399dbf6e65f683c78b5",
+      "choices": 1726,
+      "observations": 1738,
+      "held": 10
+    },
+    {
+      "path": "2025/2025_CAP3_MH.json",
+      "sha256": "15c41c3d52e4c432bcd537690f9e63f18aa185ec4b7cde0c5c63fbf75ef50aa6",
+      "source_file": "2025ENGG_CAP3_CutOff.pdf",
+      "pdf_sha256": "2b61a2e3f8229f2cee8d9ee4e6c1ff7117eebf82ee3b2105608ef98a65588d7f",
+      "audit_sha256": "9d839326055b510fc747ad4516f28d17c2e880442cb6d9397b363a4e916e7f2b",
+      "choices": 2105,
+      "observations": 17782,
+      "held": 201
+    },
+    {
+      "path": "2025/2025_CAP3_AI.json",
+      "sha256": "5ff73cd568fcd8e250083de9d330923c2cc932a7ed6ef4325f6ddb58527136b6",
+      "source_file": "2025ENGG_CAP3_AI_CutOff.pdf",
+      "pdf_sha256": "719a98a98d43311c153925131fe62a504a4c8f93b922e50de61fa69d64bf4d55",
+      "audit_sha256": "4e4a81134a579fbc63db3be343bdd365fa4dc2cc1277675b4aab24859715a820",
+      "choices": 1440,
+      "observations": 1452,
+      "held": 0
+    },
+    {
+      "path": "2025/2025_CAP4_MH.json",
+      "sha256": "0cb6f8c4cefd64d55d0a82a11032d7fe221fd1a8b9e6c682f06f7d30a1f8fe8b",
+      "source_file": "2025ENGG_CAP4_CutOff.pdf",
+      "pdf_sha256": "58ca7fe5ca89dc7a4ac559f5efdd34804a62333d51ca2736ec6389bdd09471ac",
+      "audit_sha256": "a94989fda73730e6b377c1e5e51578409ae17f8d441502271eba131e81869596",
+      "choices": 2070,
+      "observations": 13544,
+      "held": 201
+    },
+    {
+      "path": "2025/2025_CAP4_AI.json",
+      "sha256": "a4e3656157c082f74c70ce2a6e636a7a866a5ff955bd5cd0489d3b6f7c2f4cba",
+      "source_file": "2025ENGG_CAP4_AI_CutOff.pdf",
+      "pdf_sha256": "2d9546975769c81f2de04cfba265424f0a083851aee1ac367b82ec58bf3ba68e",
+      "audit_sha256": "424412cc99162ce5e17cbc1fc102f037476f5b6b618aea427897b5ccdc2f21df",
+      "choices": 1303,
+      "observations": 1342,
+      "held": 11
+    },
+    {
+      "path": "2026/2026_CAP1_MH.json",
+      "sha256": "5215bd465e81b3f3ff53dfc49c4dad78422038b36b3d245dd91c01e289cd4a07",
+      "source_file": "2026ENGG_CAP1_MH_CutOff_V1.pdf",
+      "pdf_sha256": "c8e0b040da945bf58a28b22221946b2b1b0cbc5065d30b0f6867919c552fe1f3",
+      "audit_sha256": "19a3e5d39d7d0ab1d6b6da17ca3b2fac7e63a3cd7aa9226ca083b40a8b287175",
+      "choices": 2304,
+      "observations": 35795,
+      "held": 264
+    },
+    {
+      "path": "2026/2026_CAP1_AI.json",
+      "sha256": "96a96b97d937e693663ec23e4f8d9b92669fbbeace8e623b2ed2b7c47ac61056",
+      "source_file": "2026ENGG_CAP1_AI_CutOff.pdf",
+      "pdf_sha256": "9c89832627f09c01330b44168d8e1f5321f74181b0b461ced0fdc4f4f0946f85",
+      "audit_sha256": "cb36fc8e2595fd1d0d00a709efd3b259e1bda4cf8177551245e15fdd9efa4d93",
+      "choices": 2003,
+      "observations": 2004,
+      "held": 0
+    },
+    {
+      "path": "2026/2026_CAP2_MH.json",
+      "sha256": "3d189b8ad8ef153e1dbf705a6c140258d39b09189f9e282c45aae70cc1fc983f",
+      "source_file": "2026ENGG_CAP2_MH_CutOff.pdf",
+      "pdf_sha256": "8b7c41c0a52cf6278ae7fecb27d1d452d832d00ceb085e252c5b7c9029191427",
+      "audit_sha256": "b614ae93a7ae2fbb9ec510309939d1afadefe428fc096007b54656990f7a11b1",
+      "choices": 2294,
+      "observations": 34157,
+      "held": 234
+    },
+    {
+      "path": "2026/2026_CAP2_AI.json",
+      "sha256": "9d0ce67be73894eb131d95a9c3b2de48bf567dc2be0d99c3f2993e93f809e048",
+      "source_file": "2026ENGG_CAP2_AI_CutOff.pdf",
+      "pdf_sha256": "6815ec9c7391e7924e73f5d8d109cef703620d4df9ad126b95e4220fd6c5e6a4",
+      "audit_sha256": "a2679a24733159b00ae244f78b1d0e55f7871fbd4cb421cb0408c65277cd7217",
+      "choices": 1745,
+      "observations": 1751,
+      "held": 2
+    },
+    {
+      "path": "2026/2026_CAP3_MH.json",
+      "sha256": "2477120ecd249e8c936efd9876ba49acde36aceb3c68519484a6a86ec5b7d511",
+      "source_file": "2026ENGG_CAP3_MH_CutOff.pdf",
+      "pdf_sha256": "112ff9fd5224d9fb704db2ce0de37947ae626680c0ebc1bcd00ad0fd653a3014",
+      "audit_sha256": "493db81dc899f0ccad133d36fdb9e51e551190e1574d32bbb77ee8a57a152434",
+      "choices": 2281,
+      "observations": 19680,
+      "held": 159
+    },
+    {
+      "path": "2026/2026_CAP3_AI.json",
+      "sha256": "b086b3dc276703012e22a91268c76e29aca8cfdac5c17b46ba6b8c0bd49dc12f",
+      "source_file": "2026ENGG_CAP3_AI_CutOff.pdf",
+      "pdf_sha256": "bb8add06029af9cd672094c18d30c2c512ddd9d23fe0cd1cd1e4afd034bb122b",
+      "audit_sha256": "6e510e77a94c2eccb74a1c8f30bce32b85c182e236a54c900a7364a61861d3f2",
+      "choices": 1470,
+      "observations": 1472,
+      "held": 0
+    },
+    {
+      "path": "2026/2026_CAP4_MH.json",
+      "sha256": "7d29225ad9a1af2c79ea830aace6ebc99ec9386d4d47c7948d5b966ca11f9e70",
+      "source_file": "2026ENGG_CAP4_MH_CutOff.pdf",
+      "pdf_sha256": "84c5f413530e0b877090465861b986fff7e1a2a818ccd5e6a5981710e8710a84",
+      "audit_sha256": "aa16ec74faa2b73f3c21eb813287128e1f3a60e61ecb6e4a67e4de868586b9e9",
+      "choices": 2239,
+      "observations": 14624,
+      "held": 140
+    },
+    {
+      "path": "2026/2026_CAP4_AI.json",
+      "sha256": "ef75397ca7878a947c2bfd992c2e6f625e45e758e877f6bf88dc126f4aa123ed",
+      "source_file": "2026ENGG_CAP4_AI_CutOff.pdf",
+      "pdf_sha256": "8fb2c6dfef0ef9d3c71087167c0b79898d144e7221e7d51392eceddbaf4aa1aa",
+      "audit_sha256": "6f1c98406372bf55dc228773c39369c10199f894551563b898281f123e9d6fe3",
+      "choices": 1316,
+      "observations": 1333,
+      "held": 2
+    }
+  ],
+  "observations": 215907,
+  "held": 1814,
+  "reasons": {
+    "rank has different scores across rounds": 1024,
+    "same rank with different scores": 458,
+    "no unique same-year home university for this status": 297,
+    "course inferred from preceding page": 6,
+    "blank printed merit": 13,
+    "MH seat allocated to All India candidate": 10,
+    "repeated seat and exam context": 10
+  },
+  "held_sha256": "a81b53673e6069fe0cd4854fc869b5ab702e83a2ee01bf6fd18e18fce4c02222"
+}

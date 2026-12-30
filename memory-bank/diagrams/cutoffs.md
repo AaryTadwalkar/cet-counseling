@@ -1,4 +1,4 @@
-# Historical cutoff import · DEC-001 and DEC-002
+# Historical cutoff import · DEC-001, DEC-002 and DEC-004
 
 ```mermaid
 flowchart TD
@@ -16,6 +16,13 @@ flowchart TD
     V -->|Mismatch| F[Stop and retain previous exports]
     V -->|Pass| E[File hashes and review CSV]
     E --> R[Check hashes when replacing exports]
+    R --> B[Group verified data by source and choice]
+    B --> Q{Complete evidence and unambiguous rank?}
+    Q -->|Yes| J[16 historical reports in data/json]
+    Q -->|No| H[quality/held.json with reasons]
+    J --> X[Check citations, values and source row coverage]
+    H --> X
+    X --> L[Manifest for backend development]
 ```
 
 Staging and replacement are operator steps. The validation script writes evidence after a successful audit. It does not approve a catalogue for counselling.

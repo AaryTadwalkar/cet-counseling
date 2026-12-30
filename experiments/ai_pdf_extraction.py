@@ -71,9 +71,7 @@ def complete_names(rows: list[dict], directory: Path) -> None:
     """
     titles = {}
     year = rows[0]["year"]
-    for path in sorted(directory.glob(f"{year}ENGG_CAP*.json")):
-        if "_AI_" in path.name:
-            continue
+    for path in sorted(directory.glob(f"{year}_CAP*_MH.json")):
         for row in json.loads(path.read_text(encoding="utf8")):
             if row["seat_pool"] != "MH" or row["year"] != year or row.get("inferred_course"):
                 continue

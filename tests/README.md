@@ -1,6 +1,6 @@
 # CAP cutoff audit
 
-The 16 JSON arrays in [data/extracted](../data/extracted) passed a field-by-field comparison with the supplied PDFs. Use [validation.json](validation.json) to check the source and export hashes. The older standalone file `data/cap4_2026_cutoffs.json` duplicates the original AI sample and is outside this dataset.
+**Backend developers should use [data/json](../data/json/README.md).** The 16 arrays in [data/extracted](../data/extracted) preserve the PDF audit evidence before exclusions. They passed a field-by-field comparison with the supplied PDFs. Use [validation.json](validation.json) to check their hashes. [The legacy AI sample](../data/legacy/2026_CAP4_AI_sample.json) is outside the dataset.
 
 | Academic year | Round | MH cells | AI rows | Blank AI merits |
 | --- | --- | ---: | ---: | ---: |
@@ -47,7 +47,9 @@ Run from the project root using Python 3.11 with pdfplumber 0.11.11 and pypdfium
 .\.venv\Scripts\python.exe -B tests/test_cutoffs.py
 ```
 
-The first command runs six focused regressions against real pages and malformed inputs. The second reads every source and export, then regenerates the two evidence files. Use `-m unittest discover -s tests` for both checks without writing reports.
+The first command runs six focused regressions against real pages and malformed inputs. The second reads every source and export, then regenerates the two evidence files. Use `-m unittest discover -s tests` for the regressions, full PDF comparison and backend partition checks without rewriting reports.
+
+After source acceptance, rebuild the backend files with `scripts/build_cutoffs.py` and run `python -B -m unittest discover -s tests -p test_backend_json.py`. The 497 flags above cover single-report checks. Cross-round comparisons and missing university evidence expand the held set to 1,814 distinct observations. See the [backend manifest](../data/json/manifest.json).
 
 For a fresh extraction use a separate empty staging directory. Extract MH first so AI can resolve titles. The commands leave the current exports in place.
 

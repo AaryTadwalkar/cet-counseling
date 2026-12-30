@@ -169,18 +169,19 @@ def validate_file(path, output, year, pool, number, titles, institutes, review):
 def audit(directory=EXPORTS):
     """Check all years, rounds and pools for both the CLI and regression suite.
 
-    Require exactly the fixture stems and process MH before AI. Return report
+    Require exactly the named year/round/pool exports and process MH before AI. Return report
     objects only after every document has passed so partial audits cannot pass.
     """
     sources = list(RAW.glob("*.pdf"))
-    require(len(sources) == 16 and {p.stem for p in sources} == {p.stem for p in directory.glob("*.json")},
+    names = {f"{year}_CAP{n}_{pool}.json" for year, pool in EXPECTED for n in range(1, 5)}
+    require(len(sources) == 16 and names == {p.name for p in directory.glob("*.json")},
             "Expected all 16 PDF/JSON pairs, without extras")
     titles, institutes, report, review = {}, defaultdict(set), [], []
     for year, pool in EXPECTED:
         for number in range(1, 5):
             path, = [p for p in sources if p.name.startswith(f"{year}ENGG_CAP{number}_")
                      and ("_AI_" in p.name) == (pool == "AI")]
-            result = validate_file(path, directory / (path.stem + ".json"), year, pool, number,
+            result = validate_file(path, directory / f"{year}_CAP{number}_{pool}.json", year, pool, number,
                                    titles, institutes, review)
             report.append(result)
             print(f"PASS {path.name} {result['pages']} pages {result['rows']} rows", flush=True)
